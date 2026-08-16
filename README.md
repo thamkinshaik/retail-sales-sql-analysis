@@ -11,6 +11,39 @@ This project simulates a retail sales database with **Customers, Products, Order
 - **orders** — order_id, customer_id, order_date
 - **order_items** — order_item_id, order_id, product_id, quantity
 
+## 🔗 ER Diagram
+
+```mermaid
+erDiagram
+  CUSTOMERS ||--o{ ORDERS : places
+  ORDERS ||--o{ ORDER_ITEMS : contains
+  PRODUCTS ||--o{ ORDER_ITEMS : "ordered in"
+  CUSTOMERS {
+    int customer_id PK
+    string customer_name
+    string city
+    string state
+    date signup_date
+  }
+  PRODUCTS {
+    int product_id PK
+    string product_name
+    string category
+    decimal price
+  }
+  ORDERS {
+    int order_id PK
+    int customer_id FK
+    date order_date
+  }
+  ORDER_ITEMS {
+    int order_item_id PK
+    int order_id FK
+    int product_id FK
+    int quantity
+  }
+```
+
 ## 🛠️ Tools Used
 - MySQL / MySQL Workbench
 
