@@ -10,7 +10,6 @@ This project simulates a retail sales database with **Customers, Products, Order
 - **products** — product_id, product_name, category, price
 - **orders** — order_id, customer_id, order_date
 - **order_items** — order_item_id, order_id, product_id, quantity
-
 ## 🔗 ER Diagram
 
 ```mermaid
